@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,user-scalable=no"
+  /><title>Грабить корованы</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      touch-action: none;
+      user-select: none;
+    }
+    body {
+      margin: 0;
+      background: #203d39;
+      color: #fff4d5;
+      font: bold 16px system-ui;
+      overflow: hidden;
+    }
+    canvas,
+    #veil,
+    #hud {
+      position: absolute;
+      inset: 0;
+    }
+    canvas {
+      z-index: -1;
+    }
+    #veil {
+      display: grid;
+      place-items: center;
+      background: #091c24aa;
+      text-align: center;
+      padding: 12px;
+      overflow: auto;
+    }
+    #veil.home {
+      background: linear-gradient(90deg, #0d292af5, transparent 85%);
+      justify-items: start;
+      padding-left: 8vw;
+    }
+    h1,
+    h2 {
+      font: 1000 clamp(35px, 6.8vw, 116px)/0.97 system-ui;
+      letter-spacing: -0.05em;
+      transform: rotate(-4deg);
+      text-shadow:
+        0 0.065em #73341b,
+        0 0.11em #271d22;
+      margin: 3vh 0 5vh;
+    }
+    h2 {
+      font-size: clamp(28px, 5vw, 60px);
+    }
+    b,
+    small {
+      color: #ffce55;
+    }
+    small {
+      letter-spacing: 0.18em;
+    }
+    button,
+    .pill {
+      font: inherit;
+      color: inherit;
+      border: 2px solid #fff3;
+      box-shadow: 0 4px #112023;
+      border-radius: 14px;
+      background: #193237ed;
+      padding: 12px 17px;
+    }
+    button {
+      cursor: pointer;
+      margin: 5px;
+    }
+    button:hover {
+      filter: brightness(1.2);
+      transform: translateY(-2px);
+    }
+    .go {
+      background: #ffbf35;
+      color: #42251c;
+      box-shadow: 0 6px #ac4b20;
+      font-size: clamp(17px, 2vw, 26px);
+      font-weight: 950;
+      padding: 15px 32px;
+    }
+    .choice {
+      width: 205px;
+      vertical-align: top;
+      min-height: 130px;
+    }
+    .choice b {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    #tools,
+    #stats,
+    #clock,
+    #dash,
+    #note,
+    #joy,
+    #arrow {
+      position: absolute;
+    }
+    #tools {
+      right: 1%;
+      top: 1%;
+      display: flex;
+    }
+    #stats {
+      left: 2%;
+      top: 2%;
+      width: min(235px, 48vw);
+    }
+    #clock,
+    #note {
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      top: 2%;
+    }
+    #note {
+      top: 22%;
+      text-shadow: 1px 2px 3px black;
+      color: #fff4b6;
+    }
+    #dash {
+      bottom: 6%;
+      right: 5%;
+      border-radius: 50%;
+      width: 92px;
+      height: 92px;
+      background: #164642dc;
+      border: 3px solid #ffce55;
+      padding: 0;
+    }
+    #joy {
+      width: 96px;
+      height: 96px;
+      border: 2px solid #fff8;
+      border-radius: 50%;
+      background: #0003;
+      pointer-events: none;
+    }
+    i {
+      display: block;
+      background: #fff9;
+      border-radius: 50%;
+      margin: 28px;
+      width: 36px;
+      height: 36px;
+    }
+    meter {
+      width: 100%;
+      display: block;
+      height: 18px;
+    }
+    meter::-webkit-meter-bar {
+      background: #101d21;
+      border: 0;
+    }
+    meter::-webkit-meter-optimum-value {
+      background: #ff6053;
+    }
+    #xp::-webkit-meter-optimum-value {
+      background: #54dfc4;
+    }
+    #arrow {
+      font-size: 30px;
+      color: gold;
+      text-shadow: 0 2px 3px black;
+      pointer-events: none;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.55;
+      text-shadow: 0 1px 4px #000;
+    }
+    #panel {
+      max-width: 100%;
+    }
+    @media (max-width: 720px), (max-height: 490px) {
+      body {
+        font-size: 13px;
+      }
+      .pill,
+      button {
+        padding: 9px;
+      }
+      #clock {
+        top: auto;
+        bottom: 3%;
+      }
+      .choice {
+        display: block;
+        width: 85vw;
+        min-height: 0;
+        margin: 9px auto;
+      }
+      .choice b {
+        font-size: 16px;
+        margin: 0;
+      }
+      #veil.home {
+        padding: 10px;
+        justify-items: center;
+        background: linear-gradient(#08232491, transparent 52%, #091e23ee);
+      }
+      .home h1 {
+        font-size: min(15vw, 9vh);
+        margin: 1vh 0 40vh;
+      }
+      .home p {
+        margin: 8px 0;
+      }
+      .home small {
+        display: none;
+      }
+      #note {
+        top: 28%;
+      }
+    }
+    @media (max-height: 490px) {
+      .home h1 {
+        margin-bottom: 13vh;
+      }
+      .choice {
+        display: inline-block;
+        width: 29vw;
+        margin: 3px;
+        min-height: 90px;
+      }
+      h2 {
+        margin: 8px;
+      }
+    }
+  </style>
+  <body>
+    <section id="hud" hidden>
+      <div id="stats" class="pill">
+        <div id="score"></div>
+        <meter id="hp"></meter><meter id="xp"></meter>
+        <div id="rank"></div>
+      </div>
+      <div id="clock" class="pill"></div>
+      <div id="note"></div>
+      <div id="arrow">➤</div>
+      <div id="joy" hidden><i></i></div>
+      <button id="dash">Рывок</button>
+    </section>
+    <div id="veil"><div id="panel"></div></div>
+    <div id="tools">
+      <button id="sound" aria-label="Звук">♫ Вкл</button
+      ><button id="pause" hidden>Ⅱ</button>
+    </div>
+    <script src="bundle.js"></script>
+  </body>
+</html>
